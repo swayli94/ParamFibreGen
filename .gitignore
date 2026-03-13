@@ -1,0 +1,30 @@
+
+.vscode
+*.egg-info
+_build
+_templates
+
+temp*
+
+# parameters-*
+
+*.pyc
+__pycache__
+.ipynb_checkpoints
+
+*.out
+*.txt
+# results*
+
+*old
+
+# Ignore any file or folder with '_validate' in its name
+*_validate*
+**/*_validate*
+
+# Ignore all 'figures' folders, no matter where they are
+figures/
+**/figures/
+
+# Ignore .slurm files
+*.slurm

@@ -1,0 +1,93 @@
+[
+
+    {
+        "DictName": "RVE-Diffusion-FTnet",
+        "VariableName": "pM",
+        
+        "test_run":         ["index of test run",                                       1           ],
+    
+        "COMMENT_1":        "------------------------------- Overall -------------------------------",
+            
+        "r_train":          ["ratio of train set in the dataset",                       0.95        ],
+        "max_test":         ["maximum number of testing samples",                       100         ],
+        "random_split":     ["whether randomly split database for training",            true        ],
+    
+        "COMMENT_2":        "---------------------------- Model parameters -------------------------",
+        
+        "n_fibre_params":   ["number of parameters of a fibre",                         3           ],
+        "d_range_filter":   ["range of diameter for filtering fibres",                  [5, 15]     ],
+
+        "n_fibre_max":      ["maximum number of fibres in a RVE",                       300         ],
+        "n_division":       ["number of divisions in each direction of the RVE",        16          ],
+        "n_sub_fibre_max":  ["maximum number of sub-fibres in a sub-RVE",               1           ],
+
+        "hidden_dims_diffusion":["hidden dimensions of the diffusion model",           [64, 128, 256, 128, 64]  ],
+        "hidden_dims_ftnet":    ["hidden dimensions of the ftnet",                      96          ],
+        "layer_number_ftnet":    ["number of layers(block layer) of the ftnet",         5           ],
+
+        "kernel_size":          ["kernel size of the convolutional layers",            3           ],
+        "time_embedding_dim":   ["time embedding dimension",                           128         ],
+        "n_timesteps":          ["number of timesteps",                                1000        ],
+        "beta_min":             ["minimum noise level",                                1e-4        ],
+        "beta_max":             ["maximum noise level",                                0.02        ],
+        "noise_factor_schedule":    ["noise factor schedule for the autoencoder",      [0.0, 0.1]  ],
+        "norm":                 ["whether use batch normalization",                    true        ],
+        "standardization":      ["whether standardize the data",                       true        ],        
+        "add_residual": ["whether add residual connection",                            true        ],
+        
+        "COMMENT_3":        "--------------------- Physics-informed loss parameters ------------------",
+        "diffusion_threshold":    ["threshold for diffusion loss",                                   0.015 ],
+        "cri_loss_physics_activation": ["critical loss of RVE to activate physics-informed loss",    0.01  ],
+        "step_physics_activation": ["step for physics-informed loss activation",                     2000  ],
+        "diffusion_sample_gap": ["gap between diffusion samples",                              200       ],
+        "r_diffusion_sample":     ["ratio of diffusion sample loss",                           0.1      ],
+        "r_reconstruction":     ["ratio of ftnet reconstruction loss",                         1.0      ],
+        "r_fibre_diameters":    ["ratio of loss for fibre diameter (0-1)",                     0.1      ],
+        "r_overlap_rve":        ["ratio of intersection loss between fibres in the RVE",       0.1      ],
+        "r_overlap_ghost":      ["ratio of intersection loss between RVE and ghost fibres",    0.1      ],
+        "diameter_scaler":      ["scale diameter before fine tune",                            1.00     ],
+
+        "is_fixed_diameter":    ["whether fix the diameter of fibres",                 true        ],
+
+        "critical_distance_between_fibres": ["critical distance between fibres",       0.001       ],
+        "num_steps_fine_tune":  ["number of steps for fine-tuning",                    100         ],
+        "lr_fine_tune":         ["learning rate for fine-tuning",                      1E-3        ],
+        "step_size_fine_tune":  ["step size for fine-tuning",                          100          ], 
+        "early_stop_threshold": ["early stop criterion for fine-tuning",               5E-4        ],
+        "min_delta":            ["early stop criterion for fine-tuning",               1E-8        ],
+
+
+        "COMMENT_4":        "-------------------------------- Training -----------------------------",
+    
+        "n_epochs":         ["number of epochs of training",                            2001        ],
+        "step_size":        ["number of epochs of lr step",                             200         ],
+        "batch_size":       ["size of the batches",                                     200         ],
+
+        "min_lr":           ["Adam: minimum learning rate",                             1E-8        ],
+        "lr_diffusion":     ["Adam: initial learning rate for diffusion",               1E-3        ],
+        "lr_ftnet":         ["Adam: initial learning rate for FTnet",                   1E-3        ],
+        "b1":               ["Adam: decay of first order momentum of gradient",         0.5         ],
+        "b2":               ["Adam: decay of first order momentum of gradient",         0.999       ],
+
+        "COMMENT_6":        "---------------------------------- Plot -------------------------------",
+    
+        "n_show":           ["print loss for each n_show epochs",                       10           ],
+        "n_fig":            ["save fig for each n_fig epochs",                          50          ],
+        "n_generate":       ["number of RVEs for generation",                           5            ],
+        "n_generate_fig":   ["number of figures for generation",                        3            ]
+    }, 
+
+    {
+        "DictName": "FibreInformation",
+        "VariableName": "pF",
+        
+        "COMMENT_1":        "------------------------------- Overall -------------------------------",
+        
+        "um_per_px":          ["um per pixel",                                          0.65         ],
+        "mm_per_px":          ["mm per pixel",                                          0.00065      ],
+        "dia_mean_um":        ["mean value for fibre (um)",                             6.52         ],
+        "dia_std_um":         ["std value for fibre (um)",                              0.45         ],
+        "dia_mean_px":        ["mean value for fibre (px)",                             10.03        ],
+        "dia_std_px":         ["std value for fibre (px)",                              0.69         ]
+    }
+]
